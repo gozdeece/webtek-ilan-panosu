@@ -1,4 +1,5 @@
 // app.js: ilanlar.json dosyasını okur, filtreler ve başvuracaklarım listesini yönetir.
+import { ilanlariGetir } from "./veri.js";
 
 const ADRES = "ilanlar.json";
 const DEPO_ANAHTARI = "basvuracaklarim";
@@ -90,7 +91,7 @@ function suzVeCiz() {
   ciz(suzulen);
 }
 
-// Olay dinleyicileri (Süzgeç, arama ve kart butonları için event delegation)
+// Olay dinleyicileri
 $("#alan").addEventListener("change", suzVeCiz);
 $("#arama").addEventListener("input", suzVeCiz);
 
@@ -99,7 +100,6 @@ $("#ilanlar").addEventListener("click", (olay) => {
   if (!dugme) return;
 
   const kartOgesi = dugme.closest("li.kart");
-  // dataset.id her zaman metin döner, Number() ile sayıya çeviriyoruz!
   const ilanId = Number(kartOgesi.dataset.id);
 
   if (basvuracaklarim.includes(ilanId)) {
@@ -116,13 +116,7 @@ async function baslat() {
   sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
-    const yanit = await fetch(ADRES);
-
-    if (!yanit.ok) {
-      throw new Error(`HTTP hata kodu: ${yanit.status}`);
-    }
-
-    ilanlar = await yanit.json();
+    ilanlar = await ilanlariGetir(ADRES);
     suzVeCiz();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
