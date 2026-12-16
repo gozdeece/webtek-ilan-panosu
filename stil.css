@@ -164,3 +164,38 @@ footer {
   color: #6b7280;
   border-top: 1px solid var(--kenarlik);
 }
+/* Adım 6 ve 7: Filtre alanı ve Başvuracaklarım sayacı */
+h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+#liste-sayisi {
+  font-size: 0.95rem;
+  background-color: var(--ana-acik);
+  color: var(--ana);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+}
+
+.filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filtreler div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 220px;
+}
+
+button.basvur.eklendi {
+  background-color: #374151;
+}
